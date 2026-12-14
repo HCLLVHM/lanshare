@@ -2,11 +2,15 @@
 
 > 局域网文件共享：一个进程，同时是网页服务、WebDAV 服务器和桌面窗口。
 
+[English](README.en.md) | 简体中文
+
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](https://github.com/HCLLVHM/lanshare)
 [![Tests](https://img.shields.io/badge/tests-pytest%20%7C%20smoke%20%7C%20e2e-brightgreen.svg)](tests)
 [![Release](https://img.shields.io/badge/release-4.33.0-blue.svg)](https://github.com/HCLLVHM/lanshare/releases/latest)
+
+<p align="center"><img src="docs/screenshot-main.png" alt="LanShare 桌面端主界面" width="100%" /></p>
 
 **LanShare** 把一台 Windows 电脑变成本地文件服务器：手机、平板、同事的电脑用浏览器扫码就能
 上传下载；资源管理器 / rclone / WinSCP 可以通过 WebDAV 挂载；桌面端是一个原生 Tkinter 窗口，
@@ -136,9 +140,14 @@ audit.py       审计日志
 metrics.py     指标
 version.py     版本唯一来源
 CHANGELOG.md   版本历史
+SECURITY.md    安全策略与漏洞报告
+README.en.md   English README
+docs/          截图等文档资源
 ```
 
 ## 许可
+
+安全报告方式见 [SECURITY.md](SECURITY.md)。
 
 MIT © 2026 Chengling (HCLLVHM)。历史上是内部工具，公开前已确认无硬编码密钥与个人路径。
 使用前请自行确认符合所在单位的网络与数据规定。
