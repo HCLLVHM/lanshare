@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# LanShare runtime data
+server_config.json
+users.db
+users.db-*
+shares.json
+filemeta.json
+nearby.json
+requests.json
+audit.jsonl*
+server.log
+*.log
+share/
+trash/
+tmp/
+backups/
+certs/
+*.pem
+*.key
+.env
+
+# Build output
+build/
+dist/
+*.spec

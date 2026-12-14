@@ -1,0 +1,17 @@
+qrcode>=7.4
+pillow>=9.0
+pystray>=0.19
+bcrypt>=4.0
+zeroconf>=0.130
+pytest>=7.0
+
+# 桌面端是原生 tkinter/ttk，不再需要 customtkinter
+
+# 可选：桌面端拖拽上传（不装也能用“上传”按钮）
+# tkinterdnd2>=0.3
+
+# 可选：HTTPS 自签证书自动生成（不装就自己放 PEM 证书）
+# cryptography>=41
+
+# 可选：前端 E2E（pip install playwright && playwright install chromium）
+# playwright>=1.40
