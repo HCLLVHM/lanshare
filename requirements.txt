@@ -1,6 +1,6 @@
 qrcode>=7.4
 pillow>=9.0
-pystray>=0.19
+pystray>=0.19.5
 bcrypt>=4.0
 zeroconf>=0.130
 pytest>=7.0
