@@ -6,11 +6,16 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](https://github.com/HCLLVHM/lanshare)
 [![Tests](https://img.shields.io/badge/tests-pytest%20%7C%20smoke%20%7C%20e2e-brightgreen.svg)](tests)
+[![Release](https://img.shields.io/badge/release-4.33.0-blue.svg)](https://github.com/HCLLVHM/lanshare/releases/latest)
 
 **LanShare** 把一台 Windows 电脑变成本地文件服务器：手机、平板、同事的电脑用浏览器扫码就能
 上传下载；资源管理器 / rclone / WinSCP 可以通过 WebDAV 挂载；桌面端是一个原生 Tkinter 窗口，
 收进系统托盘常驻。默认开启登录、限速、审计，所有数据（配置、账号、回收站、证书）都写在程序
 自己的目录里，整个文件夹拷走就能搬走全部设置。
+
+## 下载
+
+Windows x64 单文件版见 [Releases](https://github.com/HCLLVHM/lanshare/releases/latest)：下载 `LanShare-4.33.0.exe` 双击运行，默认监听 8765 端口，配置与数据保存在 exe 同目录（可用 `LANSHARE_DATA_DIR` 覆盖）。
 
 ## 功能
 
