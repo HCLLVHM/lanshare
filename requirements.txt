@@ -3,7 +3,7 @@ pillow>=9.0
 pystray>=0.19
 bcrypt>=4.0
 zeroconf>=0.130
-pytest>=7.0
+pytest>=9.2.0
 
 # 桌面端是原生 tkinter/ttk，不再需要 customtkinter
 
