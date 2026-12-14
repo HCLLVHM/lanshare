@@ -2,7 +2,7 @@ qrcode>=7.4
 pillow>=9.0
 pystray>=0.19
 bcrypt>=4.0
-zeroconf>=0.130
+zeroconf>=0.154.1
 pytest>=7.0
 
 # 桌面端是原生 tkinter/ttk，不再需要 customtkinter
