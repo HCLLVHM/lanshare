@@ -17,6 +17,8 @@
 收进系统托盘常驻。默认开启登录、限速、审计，所有数据（配置、账号、回收站、证书）都写在程序
 自己的目录里，整个文件夹拷走就能搬走全部设置。
 
+**在线使用说明**：[LanShare 使用说明](https://www.labdrop.top/lanshare-guide.html) —— 安装与首次启动、共享目录权限、成员管理、WebDAV 挂载、临时分享、HTTPS 与排错。
+
 ## 下载
 
 Windows x64 单文件版见 [Releases](https://github.com/HCLLVHM/lanshare/releases/latest)：下载 `LanShare-4.33.0.exe` 双击运行，默认监听 8765 端口，配置与数据保存在 exe 同目录（可用 `LANSHARE_DATA_DIR` 覆盖）。

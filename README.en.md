@@ -14,6 +14,8 @@
 
 **LanShare** turns a Windows PC into a local file server: phones, tablets and colleagues' machines can upload and download over a browser (scan the QR code to open), while Explorer / rclone / WinSCP can mount it over WebDAV. The desktop app is a native Tkinter window and can live in the system tray. Login, rate limits and audit logging are on by default, and all data (config, accounts, trash, certificates) stays in the app directory — copy the folder to move the whole setup.
 
+**Usage guide**: [LanShare Usage Guide](https://www.labdrop.top/en/lanshare-guide.html) — first launch, shared folders and roles, members, WebDAV mounting, temporary shares, HTTPS, and troubleshooting.
+
 ## Download
 
 Get the Windows x64 single-file build from [Releases](https://github.com/HCLLVHM/lanshare/releases/latest): download `LanShare-4.33.0.exe` and run it. It listens on port 8765 by default; config and data are stored next to the exe (override with the `LANSHARE_DATA_DIR` environment variable).
