@@ -1092,6 +1092,8 @@ def test_mount_acl_read_write(tmp_path):
 
 def test_gui_auth_grace():
     """PIN/管理员验证在有效期内不重复弹窗。"""
+    if sys.platform != "win32" and not os.environ.get("DISPLAY"):
+        pytest.skip("GUI test requires a display")
     import time as _t
     from types import SimpleNamespace
     import gui
