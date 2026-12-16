@@ -1,0 +1,59 @@
+name: Bug 报告
+description: 报告运行时错误、界面问题或兼容性问题
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量提供可复现步骤和脱敏后的日志。**不要把密码、私密文件或真实内网地址贴到 Issue 里**，安全问题请走 Security。
+  - type: input
+    id: version
+    attributes:
+      label: LanShare 版本
+      placeholder: 例如 4.33.0（可在设置/关于或 exe 文件名中看到）
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: Windows 版本、Python 版本（从源码运行时）、浏览器（如相关）
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述与实际行为
+      placeholder: 发生了什么？是否伴随报错日志？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动 LanShare，打开...
+        2. 在浏览器访问...
+        3. 看到...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 截图
+      description: 可粘贴脱敏后的 server.log、浏览器控制台或截图。注意打码个人信息。
+      render: text
+  - type: dropdown
+    id: source
+    attributes:
+      label: 使用方式
+      options:
+        - 单文件 exe
+        - 从源码运行
+        - 其他
+    validations:
+      required: true

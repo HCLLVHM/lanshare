@@ -2,12 +2,12 @@
 
 > 局域网文件共享：一个进程，同时是网页服务、WebDAV 服务器和桌面窗口。
 
-[English](README.en.md) | 简体中文
+[English](README.en.md) | 简体中文 · [项目主页](https://www.labdrop.top/lanshare.html)
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](https://github.com/HCLLVHM/lanshare)
-[![Tests](https://img.shields.io/badge/tests-pytest%20%7C%20smoke%20%7C%20e2e-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-pytest%20%7C%20smoke%20%7C%20e2e-brightgreen.svg)](https://github.com/HCLLVHM/lanshare/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/release-4.33.0-blue.svg)](https://github.com/HCLLVHM/lanshare/releases/latest)
 
 <p align="center"><img src="docs/screenshot-main.png" alt="LanShare 桌面端主界面" width="100%" /></p>
