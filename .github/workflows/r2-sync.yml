@@ -1,0 +1,53 @@
+name: Sync Release to R2
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to sync (for example v4.33.0)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check R2 secrets
+        id: check
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_ACCESS_KEY_ID" ] || [ -z "$R2_SECRET_ACCESS_KEY" ]; then
+            echo "R2 secrets are not configured; skipping sync." >> "$GITHUB_STEP_SUMMARY"
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Download R2 tools
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          mkdir -p .r2tools
+          curl -fsSL https://assets.labdrop.top/tools/r2_upload.py -o .r2tools/r2_upload.py
+          curl -fsSL https://assets.labdrop.top/tools/r2_release.py -o .r2tools/r2_release.py
+          python3 -m py_compile .r2tools/r2_upload.py .r2tools/r2_release.py
+      - name: Sync release assets to R2
+        if: steps.check.outputs.configured == 'true'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET || 'labdrop-assets' }}
+          R2_PUBLIC_BASE_URL: https://assets.labdrop.top
+          GITHUB_TOKEN: ${{ github.token }}
+          APP_ID: lanshare
+          APP_NAME: LanShare
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          cd .r2tools
+          python3 r2_release.py import-github "$APP_ID" "$GITHUB_REPOSITORY" --tag "$TAG" --app-name "$APP_NAME"
