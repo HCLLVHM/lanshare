@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](https://github.com/HCLLVHM/lanshare)
 [![Tests](https://img.shields.io/badge/tests-pytest%20%7C%20smoke%20%7C%20e2e-brightgreen.svg)](https://github.com/HCLLVHM/lanshare/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-4.33.0-blue.svg)](https://github.com/HCLLVHM/lanshare/releases/latest)
+[![Release](https://img.shields.io/badge/release-4.33.1-blue.svg)](https://assets.labdrop.top/apps/lanshare/releases/4.33.1/LanShare-4.33.1.exe)
 
 [简体中文](README.md) | English · [Project page](https://www.labdrop.top/en/lanshare.html)
 
@@ -18,7 +18,7 @@
 
 ## Download
 
-Get the Windows x64 single-file build from [Releases](https://github.com/HCLLVHM/lanshare/releases/latest): download `LanShare-4.33.0.exe` and run it. It listens on port 8765 by default; config and data are stored next to the exe (override with the `LANSHARE_DATA_DIR` environment variable).
+Get the Windows x64 single-file build from [Releases](https://assets.labdrop.top/apps/lanshare/releases/4.33.1/LanShare-4.33.1.exe): download `LanShare-4.33.1.exe` and run it. It listens on port 8765 by default; config and data are stored next to the exe (override with the `LANSHARE_DATA_DIR` environment variable).
 
 ## Features
 
