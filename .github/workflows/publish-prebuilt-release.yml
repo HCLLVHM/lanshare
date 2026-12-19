@@ -1,0 +1,46 @@
+name: Publish Prebuilt Release
+
+on:
+  push:
+    branches:
+      - "release-prebuilt/**"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare release metadata
+        id: meta
+        run: python3 .github/prepare_prebuilt_release.py
+
+      - name: Download and verify assets
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          while IFS=$'\t' read -r url name sha256; do
+            [ -z "$url" ] && continue
+            echo "Downloading $name"
+            curl -fL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 60 -A "Mozilla/5.0" -o "dist/$name" "$url"
+            echo "$sha256  dist/$name" | sha256sum -c -
+          done < release-assets.tsv
+          cd dist
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          TITLE: ${{ steps.meta.outputs.title }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" dist/* --title "$TITLE" --notes-file release-notes.md --target main --repo "$GITHUB_REPOSITORY"
+          fi
