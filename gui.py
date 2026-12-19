@@ -123,6 +123,7 @@ class LanShareApp(tk.Tk, *((TkinterDnD.DnDWrapper,) if HAS_DND else ())):
         self._exiting = False
         self.local_ip = (self.cfg.lan_ip.strip() if getattr(
             self.cfg, "lan_ip", "") else "") or self._detect_ip()
+        self._last_lan_ip = self.local_ip
         self.tray = None
         self._hiding = False
         self._tray_notified = False
@@ -142,6 +143,7 @@ class LanShareApp(tk.Tk, *((TkinterDnD.DnDWrapper,) if HAS_DND else ())):
         self.bind_all("<Control-Shift-KeyPress-L>",
                       lambda _e: self._lock_now(), add="+")
         self.after(30000, self._idle_tick)
+        self.after(5000, self._network_tick)
 
         self._render_logs_loop()
         self._upload_notices = []
@@ -884,22 +886,43 @@ class LanShareApp(tk.Tk, *((TkinterDnD.DnDWrapper,) if HAS_DND else ())):
             wrap = ttk.Frame(win)
             wrap.grid(row=row, column=1, columnspan=2, sticky="ew",
                       padx=(0, 12), pady=(6, 4))
-            lb = tk.Listbox(wrap, selectmode="multiple", exportselection=False,
-                            height=4, activestyle="none")
-            sb = ttk.Scrollbar(wrap, orient="vertical", command=lb.yview)
-            lb.configure(yscrollcommand=sb.set)
-            lb.pack(side="left", fill="both", expand=True)
+            bg = ttk.Style().lookup("TFrame", "background") or "#f0f0f0"
+            canvas = tk.Canvas(wrap, height=74, highlightthickness=0,
+                               background=bg)
+            sb = ttk.Scrollbar(wrap, orient="vertical", command=canvas.yview)
+            canvas.configure(yscrollcommand=sb.set)
+            canvas.pack(side="left", fill="both", expand=True)
             sb.pack(side="right", fill="y")
+            inner = ttk.Frame(canvas)
+            inner_id = canvas.create_window((0, 0), window=inner, anchor="nw")
+            inner.bind("<Configure>",
+                       lambda e: canvas.configure(scrollregion=canvas.bbox("all")))
+            canvas.bind("<Configure>",
+                        lambda e: canvas.itemconfigure(inner_id, width=e.width))
+
+            def wheel(e):
+                canvas.yview_scroll(int(-e.delta / 120), "units")
+            canvas.bind("<Enter>",
+                        lambda e: canvas.bind_all("<MouseWheel>", wheel))
+            canvas.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
+
             selected = set(m.get(key) or [])
+            vars_map = {}
+            if not names:
+                ttk.Label(inner, text=self.T("暂无用户"),
+                          style="Sub.TLabel").grid(
+                    row=0, column=0, sticky="w", padx=8, pady=6)
             for i, name in enumerate(names):
-                lb.insert("end", name)
-                if name in selected:
-                    lb.selection_set(i)
-            user_box[key] = lb
+                var = tk.BooleanVar(value=name in selected)
+                ttk.Checkbutton(inner, text=name, variable=var).grid(
+                    row=i // 2, column=i % 2, sticky="w",
+                    padx=(8, 18), pady=1)
+                vars_map[name] = var
+            user_box[key] = vars_map
 
         picker(3, "可读用户", "read_users")
         picker(4, "可写用户", "write_users")
-        ttk.Label(win, text=self.T("留空=所有人") + "；" + self.T("可多选"),
+        ttk.Label(win, text=self.T("未勾选 = 所有人（可多选）"),
                   style="Sub.TLabel").grid(row=5, column=0, columnspan=3,
                                            sticky="w", padx=12)
         win.columnconfigure(1, weight=1)
@@ -921,12 +944,19 @@ class LanShareApp(tk.Tk, *((TkinterDnD.DnDWrapper,) if HAS_DND else ())):
                              for x in others):
                 messagebox.showerror(self.T("别名重复"), alias, parent=win)
                 return
+            if not alias and any(not (x.get("alias") or "").strip()
+                                 for x in others):
+                messagebox.showerror(
+                    self.T("已有默认共享位置，请给这个位置起一个别名"),
+                    self.T("只有第一个共享位置可以留空别名；其他位置必须填写唯一的别名"),
+                    parent=win)
+                return
             mounts = [dict(x) for x in self.cfg.mounts]
             row = {"alias": alias, "path": path, "mode": mode}
-            reads = [user_box["read_users"].get(i) for i in
-                     user_box["read_users"].curselection()]
-            writes = [user_box["write_users"].get(i) for i in
-                      user_box["write_users"].curselection()]
+            reads = [name for name, var in user_box["read_users"].items()
+                     if var.get()]
+            writes = [name for name, var in user_box["write_users"].items()
+                      if var.get()]
             if reads:
                 row["read_users"] = reads
             if writes:
@@ -2089,6 +2119,31 @@ class LanShareApp(tk.Tk, *((TkinterDnD.DnDWrapper,) if HAS_DND else ())):
                 activebackground="#1D4ED8", image=self._play_img)
             self.status_dot.configure(fg="#DC2626")
             self.status_head.configure(text=self.T("已停止"), fg="#DC2626")
+
+    def _network_tick(self):
+        """网络切换/IP 变化后刷新界面地址与 mDNS。"""
+        if self._exiting:
+            return
+        try:
+            if not getattr(self.cfg, "lan_ip", "").strip():
+                ip = self._detect_ip()
+                if ip and ip != "127.0.0.1" and ip != self._last_lan_ip:
+                    old = self._last_lan_ip
+                    self._last_lan_ip = ip
+                    self.local_ip = ip
+                    self._update_url()
+                    mdns = getattr(self.httpd, "_mdns", None) if self.httpd else None
+                    if mdns is not None:
+                        try:
+                            mdns.refresh()
+                        except Exception:
+                            pass
+                    self._log(f"[网络] 本机 IP 已变化：{old} → {ip}")
+                    self._toast(self.T("网络已变化，已更新访问地址"))
+        except Exception:
+            pass
+        if not self._exiting:
+            self.after(5000, self._network_tick)
 
     def _update_url(self):
         ip = f"{self.local_ip}:{self.cfg.port}"

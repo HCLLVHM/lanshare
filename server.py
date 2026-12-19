@@ -644,7 +644,17 @@ class LanShareHandler(WebDavMixin, SimpleHTTPRequestHandler):
         return "https" if getattr(self, "_tls_active", False) else "http"
 
     def _public_base_url(self):
-        """给分享链接用的局域网地址：绝不用 127.0.0.1/请求 Host。"""
+        """给分享链接用的局域网地址：优先固定域名，否则本机 IP。"""
+        host = (getattr(self.cfg, "public_host", "") or "").strip().strip("/")
+        if host:
+            base = host if "://" in host else f"{self._scheme()}://{host}"
+            parts = urllib.parse.urlsplit(base)
+            netloc = parts.netloc
+            if parts.port is None and self.cfg.port not in (80, 443):
+                netloc += ":" + str(self.cfg.port)
+            base = urllib.parse.urlunsplit(
+                (parts.scheme, netloc, parts.path, parts.query, parts.fragment))
+            return base.rstrip("/")
         return f"{self._scheme()}://{local_ip()}:{self.cfg.port}"
 
     # ---------- 会话 ----------
@@ -1647,8 +1657,15 @@ class LanShareHandler(WebDavMixin, SimpleHTTPRequestHandler):
             f.close()
 
     def list_directory(self, local, url_path, session):
-        # 根路径且存在多个挂载：先让用户选挂载
-        if url_path.strip("/") == "" and self.mounts.need_chooser():
+        try:
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        except ValueError:
+            q = {}
+        # 多挂载时根路径默认显示选择页；默认挂载本身用 /?mount=default 打开，
+        # 否则有默认挂载时它的卡片指回 "/" 又会回到选择页。
+        open_default = (q.get("mount") or [""])[0] in ("default", "1")
+        if (url_path.strip("/") == "" and self.mounts.need_chooser()
+                and self.mounts.default_mount is not None and not open_default):
             return self._serve_mount_chooser(session)
 
         mount = self.mounts.mount_of(url_path)
@@ -1665,7 +1682,6 @@ class LanShareHandler(WebDavMixin, SimpleHTTPRequestHandler):
 
         page_size = 400
         try:
-            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             offset = max(0, int((q.get("offset") or ["0"])[0]))
         except (ValueError, TypeError):
             offset = 0
@@ -1769,8 +1785,8 @@ class LanShareHandler(WebDavMixin, SimpleHTTPRequestHandler):
             except OSError:
                 count = 0
             items.append({"mount": m, "count": count,
-                          "url": "/" + urllib.parse.quote(m.alias) + "/"
-                          if m.alias else "/"})
+                          "url": ("/?mount=default" if not m.alias else
+                                  "/" + urllib.parse.quote(m.alias) + "/")})
         if not items:
             return self._send_status(403, "没有可访问的共享位置")
         html = render_mounts(items, theme=self.cfg.theme,

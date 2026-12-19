@@ -1,8 +1,8 @@
 """LanShare 版本信息（唯一来源）。"""
 
 APP_NAME = "LanShare"
-VERSION = "4.33.0"
-BUILD = "2026-12-07"
+VERSION = "4.33.1"
+BUILD = "2026-12-18"
 CHANNEL = "stable"
 
 

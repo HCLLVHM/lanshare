@@ -391,6 +391,14 @@ CATALOG = {
     "gui.extra.keep_one": ("至少要保留一个共享位置",
                            "Keep at least one shared folder",
                            "Giữ ít nhất một thư mục chia sẻ"),
+    "gui.extra.dup_default": (
+        "已有默认共享位置，请给这个位置起一个别名",
+        "A default shared folder already exists; give this one an alias",
+        "Đã có thư mục chia sẻ mặc định; hãy đặt bí danh cho thư mục này"),
+    "gui.extra.dup_default_hint": (
+        "只有第一个共享位置可以留空别名；其他位置必须填写唯一的别名",
+        "Only the first shared folder may use an empty alias; others need a unique alias",
+        "Chỉ thư mục đầu tiên được để trống bí danh; các thư mục khác cần bí danh riêng"),
     "gui.extra.need_default_mount": (
         "请先添加一个默认共享位置（别名为空）",
         "Add a default shared folder first (empty alias)",
@@ -810,6 +818,7 @@ CATALOG.setdefault('生成 hosts', ('生成 hosts', 'Make hosts', 'Tạo hosts')
 CATALOG.setdefault('AdGuard Home 只对用它做 DNS 的设备生效；没有 AG 时用 hosts 脚本。', ('AdGuard Home 只对用它做 DNS 的设备生效；没有 AG 时用 hosts 脚本。', 'AdGuard Home only affects devices that use it as DNS; without AG, use the hosts script.', 'AdGuard Home chỉ ảnh hưởng thiết bị dùng nó làm DNS; nếu không có AG, hãy dùng script hosts.'))
 CATALOG.setdefault('复制域名', ('复制域名', 'Copy domain', 'Sao chép tên miền'))
 CATALOG.setdefault('已复制域名地址', ('已复制域名地址', 'Domain copied', 'Đã sao chép tên miền'))
+CATALOG.setdefault('网络已变化，已更新访问地址', ('网络已变化，已更新访问地址', 'Network changed; access address updated', 'Mạng đã thay đổi; đã cập nhật địa chỉ truy cập'))
 CATALOG.setdefault('正在停止服务并退出…', ('正在停止服务并退出…',
                                            'Stopping service and exiting…',
                                            'Đang dừng dịch vụ và thoát…'))
@@ -841,6 +850,8 @@ CATALOG.setdefault('全部', ('全部', 'All', 'Tất cả'))
 CATALOG.setdefault('留空=所有人', ('留空=所有人', 'Empty = everyone', 'Để trống = mọi người'))
 CATALOG.setdefault('可多选', ('可多选', 'multi-select', 'chọn nhiều'))
 CATALOG.setdefault('多个账号用逗号分隔', ('多个账号用逗号分隔', 'Separate accounts with commas', 'Phân tách tài khoản bằng dấu phẩy'))
+CATALOG.setdefault('未勾选 = 所有人（可多选）', ('未勾选 = 所有人（可多选）', 'Unchecked = everyone (multi-select)', 'Không chọn = mọi người (chọn nhiều)'))
+CATALOG.setdefault('暂无用户', ('暂无用户', 'No users yet', 'Chưa có người dùng'))
 CATALOG.setdefault('未完成上传分片已保留', ('未完成上传分片已保留', 'Unfinished upload chunks kept', 'Đã giữ các phần tải lên chưa xong'))
 
 

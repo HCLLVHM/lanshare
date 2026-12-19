@@ -62,6 +62,33 @@ class MdnsAdvertiser:
             self.stop()
             return False
 
+    def refresh(self) -> bool:
+        """网络切换后刷新广播地址；IP 未变返回 False。"""
+        if not self.zc or not self.info:
+            return False
+        ip = local_ip()
+        if not ip or ip == "127.0.0.1" or ip == self.ip:
+            return False
+        try:
+            info = ServiceInfo(
+                type_="_http._tcp.local.",
+                name=f"{self.hostname}._http._tcp.local.",
+                addresses=[socket.inet_aton(ip)],
+                port=self.port,
+                server=f"{self.hostname}.local.",
+                properties={"path": "/", "version": "2.0"},
+            )
+            self.zc.update_service(info)
+            self.info = info
+            self.ip = ip
+            return True
+        except Exception:
+            try:
+                self.stop()
+                return self.start()
+            except Exception:
+                return False
+
     def stop(self):
         if self.zc and self.info:
             try:

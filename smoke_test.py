@@ -637,6 +637,11 @@ def run_mounts_and_trash():
         check("根路径显示挂载选择页",
               st == 200 and "共享位置" in page and "资料" in page and "投递" in page,
               str(st))
+        check("挂载选择页的默认位置有独立入口",
+              "/?mount=default" in page, page[:80])
+        st, data, _ = c.request("GET", "/?mount=default")
+        check("默认挂载可以从选择页打开",
+              st == 200 and "root.txt" in data.decode("utf-8", "replace"), str(st))
         st, data, _ = c.request("GET", U("/资料/"))
         check("只读挂载可列目录", st == 200 and "doc.txt" in data.decode(), str(st))
         st, data, _ = c.request("GET", U("/投递/"))

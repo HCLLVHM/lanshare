@@ -1576,7 +1576,7 @@ fileInput.addEventListener("click",()=>{fileInput.value=""});
 dirInput.addEventListener("click",()=>{dirInput.value=""});
 fileInput.addEventListener("change",()=>uploadFiles(fileInput.files,""));
 dirInput.addEventListener("change",()=>uploadFiles(dirInput.files,"dir"));
-dropZone.addEventListener("click",e=>{if(e.target.closest("label,input")) return;fileInput.click()});
+dropZone.addEventListener("click",e=>{if(e.target.closest("label,input,button,a,select,textarea,[role='button'],[onclick]")) return;fileInput.click()});
 ["dragenter","dragover"].forEach(ev=>dropZone.addEventListener(ev,e=>{
   e.preventDefault();dropZone.classList.add("dragover");
 }));
@@ -3635,6 +3635,7 @@ async function loadInfo(){
     ).join("");
     const tr=res.trash||{};
     const cache=res.cache||{};
+    const davUrl=res.dav_url||((res.base_url||location.origin)+"/dav/");
     const csize=((cache.bytes||0)/1024/1024).toFixed(1);
     document.getElementById("infoContent").innerHTML=
       '<table><tbody>'+
@@ -3645,8 +3646,8 @@ async function loadInfo(){
       '<tr><td>监听端口</td><td>'+res.port+'</td></tr>'+
       '<tr><td>mDNS</td><td>'+(res.mdns?"已启用 "+escapeHtml(res.mdns):"未启用")+'</td></tr>'+
       '<tr><td>WebDAV</td><td>'+(res.webdav
-        ? '已启用 · <code>'+location.origin+'/dav/</code> '+
-          '<button class="btn btn-ghost btn-xs" onclick="copyShareUrl(location.origin+&#39;/dav/&#39;)">复制地址</button>'
+        ? '已启用 · <code>'+escapeHtml(davUrl)+'</code> '+
+          '<button class="btn btn-ghost btn-xs" data-copy="'+escapeHtml(davUrl)+'" onclick="copyShareUrl(this.dataset.copy)">复制地址</button>'
         : '已关闭（程序「工具 → WebDAV 配置」可开启）')+'</td></tr>'+
       '<tr><td>用户数</td><td>'+res.user_count+'</td></tr>'+
       '<tr><td>分享数</td><td>'+res.share_count+'</td></tr>'+

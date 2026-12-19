@@ -12,13 +12,6 @@ def _fix_windowed_stdout():
     """windowed exe 里 stdout 是 None，print 会炸；顺便把服务端输出写进日志。"""
     import os
     import sys
-    for _name in ("stdout", "stderr"):
-        _s = getattr(sys, _name, None)
-        if _s is not None:
-            try:
-                _s.reconfigure(errors="replace")
-            except Exception:
-                pass
     if sys.stdout is not None and sys.stderr is not None:
         return
     try:
@@ -49,7 +42,7 @@ def _redirect_log(path):
 
 
 def main():
-    p = argparse.ArgumentParser(description=f"LanShare {VERSION}  (c) Chengling")
+    p = argparse.ArgumentParser(description=f"LanShare {VERSION}  (© Chengling)")
     p.add_argument("--server", action="store_true", help="纯服务端模式")
     p.add_argument("--data-dir", metavar="DIR",
                    help="数据目录（配置/账号/回收站/日志），默认 exe 所在目录")
@@ -73,7 +66,7 @@ def main():
         _fix_windowed_stdout()
 
     if not (args.add_user or args.list_users):
-        print(f"LanShare {VERSION}  ·  (c) Chengling")
+        print(f"LanShare {VERSION}  ·  © Chengling")
     if args.add_user:
         return _add_user(args)
     if args.list_users:

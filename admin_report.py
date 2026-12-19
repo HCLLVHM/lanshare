@@ -19,6 +19,8 @@ def info_payload(handler, cache_stats):
                    if getattr(handler, "thumbs", None) else {}),
         "session_count": len(handler.users_db.list_sessions()),
         "webdav": bool(getattr(handler.cfg, "webdav_enabled", True)),
+        "base_url": handler._public_base_url(),
+        "dav_url": handler._public_base_url() + "/dav/",
         "warnings": _warnings(handler),
     }
 

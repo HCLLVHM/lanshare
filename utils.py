@@ -53,9 +53,6 @@ def safe_path(base: str, user_path: str):
     base_real = os.path.realpath(base)
     base_key = os.path.normcase(base_real)
     user_path = (user_path or "").strip("/\\")
-    # 无论运行在哪个平台，都拒绝 Windows 盘符路径（如 C:\\Windows\\win.ini）
-    if len(user_path) >= 2 and user_path[1] == ":" and user_path[0].isalpha():
-        return None
     if os.path.isabs(user_path) or (os.name == "nt" and ":" in user_path):
         return None
     target = os.path.realpath(os.path.join(base_real, user_path))

@@ -50,7 +50,7 @@ class Config:
     backup_interval_hours: int = 0     # 0 = 关闭定时备份
     backup_dir: str = ""              # 留空 = 程序目录/backups
     backup_keep: int = 7
-    update_url: str = ""              # 版本清单 JSON 地址；留空 = 不检查更新
+    update_url: str = "https://assets.labdrop.top/apps/lanshare/latest.json"  # 版本清单 JSON；留空 = 不检查更新
     upload_tmp_ttl_hours: int = 24
     zip_tmp_ttl_hours: int = 1
     # mDNS
